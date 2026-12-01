@@ -34,7 +34,6 @@ _Otomatik üretildi: `./scripts/board.sh` — elle düzenleme._
 | [T-334](tasks/T-334-dav-copy-put-concurrency.md) | WebDAV — eşzamanlı COPY/MOVE geri alması başka bağlantının başarılı PUT'unu silmesin | 7 | android-client-dev | [T-288] |
 | [T-335](tasks/T-335-host-pipeline-stop-join.md) | Host — pipeline teardown sürerken ikinci stop çağıranı beklesin; hata zamanı teardown'dan önce alınsın | 7 | mac-host-dev | [T-325, T-293] |
 | [T-367](tasks/T-367-android-timing-tests-flaky.md) | Android — zamanlama testleri yük altında kırmızı (DecoderWaitTest, OutputParkTest, AacDecodeWorkerTest) | 7 | android-client-dev | [] |
-| [T-391](tasks/T-391-client-flag-secure.md) | İstemci — pencereyi ve video yüzeyini güvenli yap (FLAG_SECURE) | 7 | android-client-dev | [T-185] |
 
 ## done
 
@@ -399,3 +398,4 @@ _Otomatik üretildi: `./scripts/board.sh` — elle düzenleme._
 | [T-388](tasks/T-388-client-decoder-wifi-latency-knobs.md) | İstemci — geliştirici anahtarları `decoder=<ad>` ve `wifi_ll` (Xiaomi düşük gecikme A/B) | 7 | android-client-dev | [T-381] |
 | [T-389](tasks/T-389-host-usb-hold120-tap.md) | Host — USB'de 120 Hz'i tut (MATEBRIDGE_HOLD120, periyodik adb tap) | 7 | mac-host-dev | [T-039, T-325] |
 | [T-390](tasks/T-390-client-swallow-hold120-tap.md) | İstemci — host'un 120 Hz tutma dokunmasını (adb tap 2,2) yut | 7 | android-client-dev | [T-234] |
+| [T-391](tasks/T-391-client-flag-secure.md) | İstemci — pencereyi ve video yüzeyini güvenli yap (FLAG_SECURE) | 7 | android-client-dev | [T-185] |

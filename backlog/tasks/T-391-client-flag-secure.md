@@ -1,7 +1,7 @@
 ---
 id: T-391
 title: İstemci — pencereyi ve video yüzeyini güvenli yap (FLAG_SECURE)
-status: review
+status: done
 phase: 7
 owner: android-client-dev
 depends_on: [T-185]
