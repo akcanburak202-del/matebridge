@@ -30,6 +30,7 @@ class DevKnobsTest {
         "catch_up" to false, "dec_out_park" to "off", "cursor_predict" to false,
         "audio_idle_pause" to "stop", "unbuffered_src" to "relative",
         "decoder" to "c2.mtk.hevc.decoder.lowlatency", "wifi_ll" to true,
+        "secure" to false,
     )
 
     private fun assertDefaults(k: DevKnobs) {
@@ -55,6 +56,7 @@ class DevKnobsTest {
         assertEquals(UnbufferedSources.OFF, k.unbufferedSrc) // T-322
         assertNull(k.decoder) // T-388
         assertFalse(k.wifiLowLatency) // T-388
+        assertTrue(k.secure) // T-391
         assertEquals(d.copy(dev = k.dev, ignored = k.ignored, knobs = k.knobs, stats1s = k.stats1s, paceTrace = k.paceTrace, stallDiag = k.stallDiag), k)
     }
 
@@ -142,7 +144,7 @@ class DevKnobsTest {
                 "hz:120", "lead_us:4000", "deadline_us:-1", "ping_ms:100",
                 "audio:0", "transport:wifi", "audio_out:track", "audio_buf_bursts:3", "audio_idle_pause:stop", "quickack:0",
                 "decoder_fault:dequeue", "decoder_fault_after_s:15", "game_display:0",
-                "pace_dcap_half:3", "pace_feedback:0", "catch_up:0", "dec_out_park:off", "cursor_predict:0", "unbuffered_src:relative", "decoder:c2.mtk.hevc.decoder.lowlatency", "wifi_ll:1", "stats_1s:1",
+                "pace_dcap_half:3", "pace_feedback:0", "catch_up:0", "dec_out_park:off", "cursor_predict:0", "unbuffered_src:relative", "decoder:c2.mtk.hevc.decoder.lowlatency", "wifi_ll:1", "secure:0", "stats_1s:1",
             ),
             k.knobs,
         )
@@ -175,6 +177,18 @@ class DevKnobsTest {
         assertFalse(off.wifiLowLatency)
         assertEquals(emptyList<String>(), off.knobs)
         assertEquals("dev=0 ignored=decoder,wifi_ll", off.logFields())
+    }
+
+    @Test fun secureDefaultsTrueAndOnlyDevCanTurnItOff() { // T-391, decision 0045
+        assertTrue(parse().secure)
+        val ignored = parse("secure" to false) // no `dev`: stays secure, key listed as ignored
+        assertTrue(ignored.secure)
+        assertEquals("dev=0 ignored=secure", ignored.logFields())
+        assertEquals(emptyList<String>(), ignored.knobs)
+        val off = parse("dev" to true, "secure" to false)
+        assertFalse(off.secure)
+        assertEquals(listOf("secure:0"), off.knobs)
+        assertTrue(parse("dev" to true).secure)
     }
 
     @Test fun decoderNameWithOddCharactersIsDropped() { // T-388

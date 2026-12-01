@@ -543,6 +543,7 @@ Artık yazılmaz: `render ev=gl_stats`, `render ev=gl_fallback`, `render ev=rend
 - `I diag ev=dev_knobs dev=0|1 ignored=<anahtar>[,<anahtar>…]|-`: `onCreate`'te bir kez yazılır.
   - `ignored`: `--ez dev true` verilmediği için yok sayılan "yalnızca geliştirici" anahtarları, `docs/KNOBS.md` sırasıyla.
   - Yalnız anahtar adları yazılır, değerler asla (`net_bench` adresi dahil). Biçim T-127 için sabittir.
+- `I session ev=window_secure on=0|1` (T-391, karar 0045): `onCreate`'te bir kez. `on=1` pencerede `FLAG_SECURE` ve video `SurfaceView`'da `setSecure(true)` var (varsayılan); `on=0` yalnız `--ez dev true --ez secure false` ile.
 - **T-388 anahtarları** (`--ez dev true` ile; anahtarsız satırlar yazılmaz, mevcut satırlar bayt bayt aynı):
   - `I decoder ev=decoder_select requested=<ad> name=<çözücü adı> mime=<mime>`: `--es decoder <ad>` ana çözücüyü adıyla açtı. Hemen ardından olağan `ev=codec_start` gelir; seçilen çözücünün `FEATURE_LowLatency` desteği `low_latency=on|unsupported|n/a`, `KEY_LOW_LATENCY`'in biçime konup çözücünün kabul etmesi `low_latency_fmt=1|unset` alanlarındadır.
   - `W decoder ev=decoder_fallback requested=<ad> mime=<mime> reason=mime_unsupported|create_failed err=<sınıf>`: ad açılamadı ya da çözücü bu MIME'yi çözmüyor (ya da kodlayıcı); varsayılan `createDecoderByType` yolu kullanıldı. Ad yalnız `[A-Za-z0-9._-]{1,64}` ise kabul edilir, aksi halde anahtar yok sayılır (`ev=profile knobs=decoder:other`).
