@@ -95,6 +95,11 @@ data class DevKnobs(
     val decoder: String? = null,
     /** `--ez wifi_ll true` (T-388): hold a `WIFI_MODE_FULL_LOW_LATENCY` Wi-Fi lock while the app is in the foreground. */
     val wifiLowLatency: Boolean = false,
+    /**
+     * `--ez secure false` (T-391, decision 0045): the window and the video surface are secure (FLAG_SECURE) unless this is
+     * false. Default true; the escape works only behind the developer gate, like every debug-only key.
+     */
+    val secure: Boolean = true,
     /** Keep: `--ez stats_1s true` (T-141). */
     val stats1s: Boolean = false,
     /** Keep: `--ez pace_trace true` (T-069). */
@@ -155,6 +160,7 @@ data class DevKnobs(
             Spec("unbuffered_src", Kind.STRING, debugOnly = true, ids = setOf("off", "relative")),
             Spec("decoder", Kind.STRING, debugOnly = true, pattern = DECODER_NAME),
             Spec("wifi_ll", Kind.BOOL, debugOnly = true),
+            Spec("secure", Kind.BOOL, debugOnly = true),
             Spec("stats_1s", Kind.BOOL, debugOnly = false),
             Spec("pace_trace", Kind.BOOL, debugOnly = false),
             Spec("stall_diag", Kind.BOOL, debugOnly = false),
@@ -196,6 +202,7 @@ data class DevKnobs(
                 unbufferedSrc = UnbufferedSources.parse(x.string("unbuffered_src")),
                 decoder = x.string("decoder")?.trim()?.takeIf { DECODER_NAME.matches(it) },
                 wifiLowLatency = x.bool("wifi_ll", false),
+                secure = x.bool("secure", true),
                 stats1s = x.bool("stats_1s", false),
                 paceTrace = x.bool("pace_trace", false),
                 stallDiag = x.bool("stall_diag", false),

@@ -521,11 +521,15 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
             { r -> Thread(r, "mb-usb-probe").also { it.isDaemon = true } },
             java.util.concurrent.ThreadPoolExecutor.DiscardOldestPolicy(),
         )
+        // T-391 (decision 0045): the window is secure for the whole activity life (connection screen and stream); nothing clears it.
+        if (devKnobs.secure) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        MbLog.i("window_secure", "on=${if (devKnobs.secure) 1 else 0}")
         setContentView(R.layout.activity_main)
         status = findViewById(R.id.status)
         root = findViewById(R.id.root)
         root.handler = { ev -> preImeKey(ev) } // T-342
         video = findViewById(R.id.video)
+        if (devKnobs.secure) video.setSecure(true) // T-391: before the surface is created (holder callback added below)
         panel = findViewById(R.id.panel)
         statsView = findViewById(R.id.stats)
         video.holder.addCallback(this)

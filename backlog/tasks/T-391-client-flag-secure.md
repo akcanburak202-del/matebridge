@@ -1,7 +1,7 @@
 ---
 id: T-391
 title: İstemci — pencereyi ve video yüzeyini güvenli yap (FLAG_SECURE)
-status: todo
+status: review
 phase: 7
 owner: android-client-dev
 depends_on: [T-185]
@@ -46,8 +46,8 @@ Karar 0045. Tablette alınan ekran görüntüleri ve ekran kayıtları Mac içer
 
 _(Ajan bitirince doldurur.)_
 
-- **Commit:**
-- **Dokunulan dosyalar:**
-- **Varsayımlar:**
+- **Commit:** (kod commit'i; SHA orkestratör `git log task/T-391-client-flag-secure` ile görür)
+- **Dokunulan dosyalar:** MainActivity.kt, session/DevKnobs.kt, DevKnobsTest.kt, docs/KNOBS.md (satır 23p, sayılar 22/21), docs/LOGGING.md, bu kart.
+- **Varsayımlar:** `ev=window_secure` `session` bileşeniyle yazılır (MbLog varsayılanı). `secure` anahtarı `ev=profile knobs=` içinde `secure:0` olarak görünür (yalnız kapıyla false iken). Başka Mac içeriği gösteren pencere bulunmadı (diyaloglar kapsam dışı, incelenmedi ayrıca).
 - **Test edilmeyenler / cihazda doğrulanacaklar:** (orkestratör listesi) akış sırasında `adb shell screencap -p` → siyah/boş; geliştirici kaçışıyla açılışta görüntü var; tablet ekran görüntüsü (bildirim paneli) siyah; son uygulamalarda küçük resim siyah; fps, `cap_dec` gecikmesi ve Oyun 120 öncekiyle aynı; kalem/klavye/imleç etkilenmiyor.
-- **Açık sorular:**
+- **Açık sorular:** yok. check.sh: ALL OK.
