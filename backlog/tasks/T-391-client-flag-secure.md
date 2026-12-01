@@ -37,7 +37,10 @@ Karar 0045. Tablette alınan ekran görüntüleri ve ekran kayıtları Mac içer
 
 ## Plan
 
-_(Ajan kodlamadan önce doldurur.)_
+1. `DevKnobs`: `secure: Boolean = true` alanı + `SPECS`'e `Spec("secure", BOOL, debugOnly = true)`; `parse` `x.bool("secure", true)` ile gated görünümden okur (kapı yoksa `ignored`'a düşer, değer true kalır).
+2. `MainActivity.onCreate`: `setContentView`'dan önce `devKnobs.secure` ise `window.addFlags(FLAG_SECURE)`; `ev=window_secure on=0|1` bir kez; `video` bulunduktan hemen sonra, holder callback eklenmeden önce `video.setSecure(true)`. Bayrağı kaldıran kod yok.
+3. Test: varsayılan true, kapısız `secure=false` yok sayılır (`ignored=secure`), kapıyla false (`knobs` içinde `secure:0`); mevcut tam liste testleri güncellenir.
+4. `docs/KNOBS.md` satır 23p + sayılar (22 / 21), `docs/LOGGING.md` `ev=window_secure`.
 
 ## Handoff
 
