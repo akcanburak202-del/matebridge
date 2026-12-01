@@ -1,0 +1,50 @@
+---
+id: T-391
+title: İstemci — pencereyi ve video yüzeyini güvenli yap (FLAG_SECURE)
+status: todo
+phase: 7
+owner: android-client-dev
+depends_on: [T-185]
+decisions: [0045, 0026]
+files:
+  - client-android/app/src/main/kotlin/dev/matebridge/client/MainActivity.kt
+  - client-android/app/src/main/kotlin/dev/matebridge/client/session/DevKnobs.kt
+  - client-android/app/src/test/
+  - docs/KNOBS.md
+  - docs/LOGGING.md
+  - backlog/tasks/T-391-client-flag-secure.md
+---
+
+## Amaç
+
+Karar 0045. Tablette alınan ekran görüntüleri ve ekran kayıtları Mac içeriğini taşıyor; Huawei Bulut Fotoğraf açıksa bunlar Huawei'ye yükleniyor. İstemci penceresi güvenli olunca tablette hiçbir uygulama (sistem ekran görüntüsü, kayıt, MediaProjection, yansıtma, son uygulamalar küçük resmi) MateBridge'in gösterdiğini yakalayamaz.
+
+## Kapsam dışı
+
+- Panel anahtarı (karar 0045 madde 2).
+- Host tarafı, protokol.
+- Ayrı pencere açan diyaloglar/popup'lar (Mac içeriği göstermiyorlar). Kod incelemesinde Mac görüntüsü gösteren başka bir pencere bulunursa *Açık sorular*'a yaz.
+
+## Kabul kriterleri
+
+- [ ] `MainActivity.onCreate` içinde, `setContentView`'dan önce `window.addFlags(FLAG_SECURE)`. Bağlantı ekranında da akışta da sürekli; hiçbir kod yolu bayrağı kaldırmaz (geliştirici kaçışı hariç).
+- [ ] Video `SurfaceView` için `setSecure(true)`, yüzey oluşmadan önce (görünüm kurulurken) çağrılır.
+- [ ] Geliştirici kaçışı: `DevKnobs`'a `secure` (Boolean, varsayılan `true`) eklenir; yalnız `--ez dev true` ile birlikte etkili (0026). `false` ise ne bayrak ne `setSecure` uygulanır. `dev_knobs` logunda yalnız anahtar adı görünür.
+- [ ] Log: açılışta bir kez `MB/session ev=window_secure on=<0|1>` (info). `docs/LOGGING.md` güncel.
+- [ ] `docs/KNOBS.md`'ye `--ez secure false` satırı (yalnızca geliştirici, T-391, karar 0045); anahtar sayısı güncellenir.
+- [ ] `DevKnobs` birim testi: varsayılan `true`; `dev` kapısı yokken `secure=false` yok sayılır; kapıyla `false`.
+- [ ] `./scripts/check.sh` geçiyor. Cihaza kurulum ve deneme bu kartta YOK; orkestratör yapar.
+
+## Plan
+
+_(Ajan kodlamadan önce doldurur.)_
+
+## Handoff
+
+_(Ajan bitirince doldurur.)_
+
+- **Commit:**
+- **Dokunulan dosyalar:**
+- **Varsayımlar:**
+- **Test edilmeyenler / cihazda doğrulanacaklar:** (orkestratör listesi) akış sırasında `adb shell screencap -p` → siyah/boş; geliştirici kaçışıyla açılışta görüntü var; tablet ekran görüntüsü (bildirim paneli) siyah; son uygulamalarda küçük resim siyah; fps, `cap_dec` gecikmesi ve Oyun 120 öncekiyle aynı; kalem/klavye/imleç etkilenmiyor.
+- **Açık sorular:**
