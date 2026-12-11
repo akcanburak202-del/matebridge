@@ -2241,3 +2241,13 @@ Statik inceleme (`/system/lib64/libagp.so`, `hwServices.jar`, `hwEmui.jar`, `agp
 - Kuruldu: daily APK 0.1-2c2a7677 (15:15), host bundle 2c2a7677 `open --env MATEBRIDGE_HOLD120=1` ile. **Host normal açılışta anahtar kapalı döner** (env yalnız bu açılış için).
 - Cihazda doğrulandı: Günlük 60'ta `ev=hold120 state=off reason=not_game`; elle `input touchscreen tap 2 2` → istemci `ev=hold_tap_swallowed n=1`, Mac'e gitmedi.
 - **Denenmedi (kullanıcı oturumu kapattı):** Oyun 120'de dokunmasız panel 120 kalıyor mu (`dumpsys SurfaceFlinger` Current mode, host `display_rate`), `hold120_stats`, gerçek dokunuş/kalem kaybı, ısı, kablo çekme. Kullanıcıya test listesi verildi.
+
+## 2026-12-12 ~00:11–00:50 — Kilit ekranında "şifre yanlış" (tablet klavyesi), açık
+
+- Kullanıcı: nadiren, Mac yeniden açıldıktan sonra kilit ekranında doğru şifre tablet klavyesiyle "yanlış" sayılıyor; ayrı BT klavyeyle giriliyor. 2026-12-11 23:49 açılış, olay ~00:11.
+- `host.log` (host `2c2a7677`, Wi-Fi): şifre yazılırken host iki kez kendi tuş tekrarını üretti: `input_watchdog events=1` ~83 ms aralıkla 6 kez (açılış+1319,5 s) ve 8 kez (+1332,2 s), oturum sonu `repeats=14`. Her seri bir tuş DOWN'undan tam 500 ms sonra başlıyor (macOS varsayılan gecikme 500 ms / aralık 83 ms) ve bir sonraki tuşta bitiyor. Oturum sonunda `input_release cause=client_request_1 keys=2`: Mac'te hâlâ 2 tuş basılıydı → iki serinin UP'ı hiç gelmemiş gibi. Şifre alanında fazladan karakterler görünmez → şifre yanlış.
+- Seriler boyunca kontrol bağlantısı canlıydı (KEY-REPEAT-STALL 600 ms duraklatması devreye girmedi), yani UP ağda gecikmedi; tablette gönderilmedi ya da çok geç gönderildi.
+- Tablet logcat'i olayı tutmuyordu (birkaç saniye); kurulu APK release, `client.log` run-as ile okunamıyor.
+- Yeniden üretme denemesi (00:33–00:50, Mac'te normal yazı, ~836 basış): `getevent -t` ile Glide Keyboard (`/dev/input/event7`, Bluetooth) basış süreleri (tuş kimliği yazılmadan) + host tekrarları. Kayıp/geç UP yok; tek host tekrarı (00:47:35, 3 adet) çekirdekte gerçekten 747 ms basılı tutulan tuşa denk → doğru davranış. Hata yeniden üretilemedi.
+- Hipotezler: (1) tablette bazı key-UP'lar kayboluyor (Huawei BT klavye/IME yolu, açılış sonrası ilk bağlantı ya da klavye uykudan uyanırken); (2) tablet UI iş parçacığı ~1 s takılıyor; (3) Wi-Fi tek başına 6–8 tekrarı açıklamaz.
+- Sonraki deneme: klavye uykusundan sonra kilit + şifre, Mac yeniden açılışı; kayıt yöntemi yukarıdaki gibi (çekirdek basış süresi + host `input_watchdog`). Olası düzeltme (karar gerektirir): tekrarı host zamanlayıcısı yerine tabletin Android tekrar olaylarına (repeatCount>0) bağlamak; tablette basılı olmayan tuş Mac'te tekrar edemez.
